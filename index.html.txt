@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>?????? ??????? ??????? ????? - ???? ????? ???? ???</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+    
+    * {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+    
+    .main-wrapper {
+      min-height: 100%;
+      width: 100%;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+    
+    .animate-fade-in {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-pulse-slow {
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn-hover {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-hover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn-hover:hover::before {
+      left: 100%;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .nav-item {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-item:hover::after,
+    .nav-item.active::after {
+      width: 100%;
+    }
+    
+    .donation-card {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .donation-card:hover {
+      border-color: #667eea;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    }
+    
+    .select-custom {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23667eea'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 0.75rem center;
+      background-size: 1.5em 1.5em;
+      padding-left: 2.5rem;
+    }
+    
+    .hero-pattern {
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+    }
+    
+    .page-content {
+      display: none;
+      opacity: 0;
+    }
+    
+    .page-content.active {
+      display: block;
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="main-wrapper hero-pattern" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+   
+   <!-- Header ????? ?? ???? -->
+   <header class="py-6 px-4 shadow-lg text-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div style="max-width: 1200px; margin: 0 auto;" class="flex flex-col items-center justify-center">
+     <!-- ??? ????? ???? -->
+     <div class="mb-4 bg-white p-2 rounded-full shadow-md animate-fade-in" style="width: 110px; height: 110px;">
+       <img src="logo.jpg" alt="???? ???? ????? ???? ???" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+       <span class="hidden text-xs text-gray-500 font-bold leading-tight pt-4">??? logo.jpg ???????? ???</span>
+     </div>
+     <h1 id="site-title" class="text-3xl md:text-4xl font-bold text-white animate-fade-in" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">???? ????? ???? ???</h1>
+     <p id="site-subtitle" class="text-white mt-2 opacity-90 animate-fade-in" style="animation-delay: 0.2s;">?????? ????? ?? ??? ????</p>
+    </div>
+   </header>
+
+   <!-- Navigation -->
+   <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 1rem;">
+     <ul class="flex justify-center gap-4 md:gap-8 flex-wrap">
+      <li><button onclick="showPage('intro')" class="nav-item active px-4 py-2 text-lg font-semibold transition-all hover:text-purple-600" style="color: #667eea;"> ???? </button></li>
+      <li><button onclick="showPage('families')" class="nav-item px-4 py-2 text-lg font-semibold text-gray-700 transition-all hover:text-purple-600"> ??? ????? ?? ??????? </button></li>
+      <li><button onclick="showPage('children')" class="nav-item px-4 py-2 text-lg font-semibold text-gray-700 transition-all hover:text-purple-600"> ????? ?? ?????? </button></li>
+      <li><button onclick="showPage('general')" class="nav-item px-4 py-2 text-lg font-semibold text-gray-700 transition-all hover:text-purple-600"> ??? ????? </button></li>
+      <li><button onclick="showPage('admin')" class="nav-item px-4 py-2 text-lg font-semibold text-red-500 transition-all hover:text-red-700 bg-red-50 rounded-lg"> ?? ??? ?????? </button></li>
+     </ul>
+    </div>
+   </nav>
+
+   <!-- Main Content -->
+   <main style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; min-height: calc(100% - 300px);">
+    <!-- ???? ???? -->
+    <div id="intro-page" class="page-content active">
+     <div class="text-center mb-12">
+      <h2 id="intro-heading" class="text-4xl md:text-5xl font-bold mb-6 gradient-text animate-fade-in">?? ?????? ???????? ? ????????? ??? ?????</h2>
+      <p id="intro-text" class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed animate-fade-in" style="animation-delay: 0.2s;">?? ???? ??????? ?? ?? ????? ????? ????? ??? ?? ????????? ?????? ???? ???? ?? ??? ???????? ? ?????? ??? ????? ? ????? ????? ???????. ?? ??? ???? ???? ???? ??????? ???? ???.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8 mt-12">
+      <div class="donation-card p-8 rounded-2xl text-center card-hover animate-fade-in" style="animation-delay: 0.3s;">
+       <div class="text-6xl mb-4 animate-float">??</div>
+       <h3 class="text-2xl font-bold mb-3" style="color: #667eea;">??? ????? ?? ?????</h3>
+       <p class="text-gray-600 leading-relaxed">????? ????? ????? ? ???? ????? ???? ??????????? ????? ? ?????????</p>
+      </div>
+      <div class="donation-card p-8 rounded-2xl text-center card-hover animate-fade-in" style="animation-delay: 0.4s;">
+       <div class="text-6xl mb-4 animate-float" style="animation-delay: 0.5s;">??</div>
+       <h3 class="text-2xl font-bold mb-3" style="color: #667eea;">????? ?? ????? ??????</h3>
+       <p class="text-gray-600 leading-relaxed">???? ????? ?????? ????? ? ????????? ?????? ??????????? ?????</p>
+      </div>
+      <div class="donation-card p-8 rounded-2xl text-center card-hover animate-fade-in" style="animation-delay: 0.5s;">
+       <div class="text-6xl mb-4 animate-float" style="animation-delay: 1s;">??</div>
+       <h3 class="text-2xl font-bold mb-3" style="color: #667eea;">????? ????? ? ?????</h3>
+       <p class="text-gray-600 leading-relaxed">??? ?? ????? ?????????? ??? ? ????? ????? ??????? ???????</p>
+      </div>
+     </div>
+    </div>
+
+    <!-- ???? ??? ????? ?? ??????? -->
+    <div id="families-page" class="page-content">
+     <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 max-w-2xl mx-auto">
+      <div class="text-center mb-8">
+       <div class="text-6xl mb-4 animate-pulse-slow">??</div>
+       <h2 id="families-heading" class="text-3xl md:text-4xl font-bold mb-4 gradient-text">????? ?? ??????????? ?????????</h2>
+       <p class="text-gray-600 text-lg leading-relaxed">??????? ??? ??? ???? ??? ????? ????????? ? ????????? ????? ????? ??? ?????? ??????.</p>
+      </div>
+      <div class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 mb-6 border border-purple-100">
+       <p class="text-center text-gray-700 mb-2 font-semibold">??? ???? ????:</p>
+       <p id="account-name-families" class="text-center font-bold text-xl mb-3 text-purple-600">???? ????? ???? ???</p>
+       <div class="bg-white rounded-lg p-4 text-center shadow-inner relative group">
+        <p class="card-number-display text-2xl font-mono font-bold tracking-wider text-gray-800">????-????-????-????</p>
+        <button onclick="copyCardNumber(this)" class="mt-2 text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full hover:bg-purple-200 transition-all font-sans">?? ??? ????? ????</button>
+       </div>
+      </div>
+      <button onclick="openPaymentApp('families')" class="btn-hover w-full text-white font-bold py-4 px-8 rounded-xl text-xl shadow-lg animate-pulse-slow" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"> ?????? ?????? ? ?????? ?????? </button>
+     </div>
+    </div>
+
+    <!-- ???? ????? ?? ?????? -->
+    <div id="children-page" class="page-content">
+     <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 max-w-2xl mx-auto">
+      <div class="text-center mb-8">
+       <div class="text-6xl mb-4 animate-pulse-slow">??</div>
+       <h2 id="children-heading" class="text-3xl md:text-4xl font-bold mb-4 gradient-text">????? ?? ?????? ??? ? ????????</h2>
+       <p class="text-gray-600 text-lg leading-relaxed">?? ????? ???????? ????? ?????? ? ??????? ??????? ???? ????? ????????? ???? ????? ???.</p>
+      </div>
+      <div class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 mb-6 border border-purple-100">
+       <p class="text-center text-gray-700 mb-2 font-semibold">??? ???? ????:</p>
+       <p id="account-name-children" class="text-center font-bold text-xl mb-3 text-purple-600">???? ????? ???? ???</p>
+       <div class="bg-white rounded-lg p-4 text-center shadow-inner">
+        <p class="card-number-display text-2xl font-mono font-bold tracking-wider text-gray-800">????-????-????-????</p>
+        <button onclick="copyCardNumber(this)" class="mt-2 text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full hover:bg-purple-200 transition-all font-sans">?? ??? ????? ????</button>
+       </div>
+      </div>
+      <button onclick="openPaymentApp('children')" class="btn-hover w-full text-white font-bold py-4 px-8 rounded-xl text-xl shadow-lg animate-pulse-slow" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"> ?????? ?????? ? ?????? ?????? </button>
+     </div>
+    </div>
+
+    <!-- ???? ??? ????? -->
+    <div id="general-page" class="page-content">
+     <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 max-w-2xl mx-auto">
+      <div class="text-center mb-8">
+       <div class="text-6xl mb-4 animate-pulse-slow">??</div>
+       <h2 id="general-heading" class="text-3xl md:text-4xl font-bold mb-4 gradient-text">??????? ????? ? ??????</h2>
+       <p class="text-gray-600 text-lg leading-relaxed mb-6">??? ??? ??? ?? ?????? ?? ?????? ???? ?? ??????? ????? ????? ??? ???.</p>
+      </div>
+      <div class="mb-6">
+       <label for="donation-type" class="block text-gray-700 font-semibold mb-3 text-lg">??? ??? ?? ???? ???? ??? ???:</label> 
+       <select id="donation-type" class="select-custom w-full p-4 border-2 border-purple-300 rounded-xl text-lg focus:outline-none focus:border-purple-500 transition-all" style="color: #667eea; font-weight: 600;"> 
+        <option value="">?? ???? ?? ?????? ????...</option> 
+        <option value="food">????? ???? ?????? ? ????</option> 
+        <option value="clothes">???? ???? ? ??? ???</option> 
+        <option value="education">??? ????? ????? ? ????</option> 
+        <option value="health">???? ? ????? ????? ??????</option> 
+        <option value="shelter">??? ????? ????? ????</option> 
+        <option value="general">?? ??? ?? ?????? ???? ????????</option> 
+       </select>
+      </div>
+      <div id="donation-details" class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-6 mb-6 border border-purple-100" style="display: none;">
+       <p class="text-center text-gray-700 mb-2 font-semibold">??? ???? ????:</p>
+       <p id="account-name-general" class="text-center font-bold text-xl mb-3 text-purple-600">???? ????? ???? ???</p>
+       <div class="bg-white rounded-lg p-4 text-center shadow-inner mb-3">
+        <p class="card-number-display text-2xl font-mono font-bold tracking-wider text-gray-800">????-????-????-????</p>
+        <button onclick="copyCardNumber(this)" class="mt-2 text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full hover:bg-purple-200 transition-all font-sans">?? ??? ????? ????</button>
+       </div>
+       <p id="donation-description" class="text-center text-gray-600 mt-4 font-medium"></p>
+      </div>
+      <button id="payment-button" onclick="openPaymentApp('general')" class="btn-hover w-full text-white font-bold py-4 px-8 rounded-xl text-xl shadow-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: none;"> ?????? ?????? ? ?????? ?????? </button>
+      
+      <!-- ??????? ???? ? ???????? -->
+      <div class="mt-8 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 border-2 border-yellow-200">
+       <div class="text-center">
+        <div class="text-5xl mb-3 animate-pulse-slow">??</div>
+        <h3 class="text-2xl font-bold mb-3" style="color: #f59e0b;">?????? ?????? ?? ????</h3>
+        <p class="text-gray-700 text-lg leading-relaxed mb-4">??? ????? ??????? ?????? ????? ?? ????? ??????????? ??????? ?? ????? ???? ?? ????? ????? ???? ??????.</p>
+        <div class="bg-white rounded-xl p-4 mt-4 shadow-sm">
+         <p class="text-gray-600 font-semibold mb-2">??????? ???????:</p>
+         <p class="text-gray-700">????? ??????/????: <span class="font-bold text-purple-600">@ShahidHemat</span></p>
+         <p class="text-gray-700 mt-1">???? ???????: <span class="font-bold text-purple-600">???????????</span></p>
+        </div>
+        <p class="text-sm text-gray-500 mt-4">???? ????? ???? ??????????? ???</p>
+       </div>
+      </div>
+     </div>
+    </div>
+
+    <!-- ?? ??? ?????? ?????? -->
+    <div id="admin-page" class="page-content">
+     <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 max-w-2xl mx-auto border-2 border-red-200">
+      <div class="text-center mb-8">
+       <div class="text-6xl mb-4">??</div>
+       <h2 class="text-3xl font-bold text-gray-800 mb-2">??? ?????? ??????? ????</h2>
+       <p class="text-gray-500">????? ???? ???? ?? ???? ?????? ?? ????? ????? ???? ? ????? ????.</p>
+      </div>
+      
+      <div class="space-y-5">
+       <div>
+        <label class="block text-gray-700 font-bold mb-2">?? ????? ???? ????? (?? ????):</label>
+        <input type="text" id="admin-card-input" class="w-full p-3 border-2 border-gray-300 rounded-xl font-mono text-center text-xl tracking-widest text-purple-700 focus:border-purple-500 outline-none" value="????-????-????-????">
+       </div>
+       <div>
+        <label class="block text-gray-700 font-bold mb-2">?? ??? ???? / ???? ????:</label>
+        <input type="text" id="admin-name-input" class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 outline-none" value="???? ????? ???? ???">
+       </div>
+       <div>
+        <label class="block text-gray-700 font-bold mb-2">?? ????? ???? ????? ????:</label>
+        <input type="text" id="admin-title-input" class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 outline-none" value="???? ????? ???? ???">
+       </div>
+       <div>
+        <label class="block text-gray-700 font-bold mb-2">?? ??? ????? ????? ???:</label>
+        <textarea id="admin-subtitle-input" rows="2" class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 outline-none">?????? ????? ?? ??? ????</textarea>
+       </div>
+       
+       <button onclick="saveAdminSettings()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-xl text-lg shadow-md transition-all mt-4">
+         ?? ????? ? ????? ??????? ??? ????? ???? ? ????
+       </button>
+       <p id="admin-toast" class="text-center text-emerald-600 font-bold mt-2 hidden">? ??????? ?? ?????? ?? ????? ???? ????? ??!</p>
+      </div>
+     </div>
+    </div>
+
+   </main>
+
+   <!-- Footer -->
+   <footer class="mt-12 py-8 text-white text-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <p id="footer-name" class="text-lg font-semibold mb-2">???? ????? ???? ???</p>
+    <p class="opacity-90">????? ???? ???? ??? ???? ????? ? ????? ????? ???.</p>
+   </footer>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      site_title: "???? ????? ???? ???",
+      site_subtitle: "?????? ????? ?? ??? ????",
+      account_name: "???? ????? ???? ???",
+      card_number: "????-????-????-????"
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+        updateCardDisplays(defaultConfig.card_number);
+    });
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page-content').forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+        item.style.color = '#374151';
+      });
+      
+      const targetPage = document.getElementById(`${pageId}-page`);
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+      
+      const clickedButton = window.event ? window.event.target : null;
+      if (clickedButton) {
+        clickedButton.classList.add('active');
+        if(pageId === 'admin') {
+            clickedButton.style.color = '#ef4444';
+        } else {
+            clickedButton.style.color = '#667eea';
+        }
+      }
+    }
+
+    function saveAdminSettings() {
+      const newCard = document.getElementById('admin-card-input').value;
+      const newName = document.getElementById('admin-name-input').value;
+      const newTitle = document.getElementById('admin-title-input').value;
+      const newSubtitle = document.getElementById('admin-subtitle-input').value;
+
+      updateCardDisplays(newCard);
+
+      document.getElementById('account-name-families').textContent = newName;
+      document.getElementById('account-name-children').textContent = newName;
+      document.getElementById('account-name-general').textContent = newName;
+      document.getElementById('footer-name').textContent = newName;
+
+      document.getElementById('site-title').textContent = newTitle;
+      document.getElementById('site-subtitle').textContent = newSubtitle;
+
+      const toast = document.getElementById('admin-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => { toast.classList.add('hidden'); }, 3000);
+    }
+
+    function updateCardDisplays(cardNumber) {
+        document.querySelectorAll('.card-number-display').forEach(el => {
+            el.textContent = cardNumber;
+        });
+    }
+
+    function copyCardNumber(buttonElement) {
+      const cardText = buttonElement.previousElementSibling.textContent;
+      navigator.clipboard.writeText(cardText).then(() => {
+        const originalText = buttonElement.innerHTML;
+        buttonElement.innerHTML = "? ??? ??!";
+        buttonElement.classList.replace('bg-purple-100', 'bg-emerald-100');
+        buttonElement.classList.replace('text-purple-700', 'text-emerald-700');
+        
+        setTimeout(() => {
+          buttonElement.innerHTML = originalText;
+          buttonElement.classList.replace('bg-emerald-100', 'bg-purple-100');
+          buttonElement.classList.replace('text-emerald-700', 'text-purple-700');
+        }, 2000);
+      });
+    }
+
+    const donationType = document.getElementById('donation-type');
+    const donationDetails = document.getElementById('donation-details');
+    const paymentButton = document.getElementById('payment-button');
+    const donationDescription = document.getElementById('donation-description');
+
+    donationType.addEventListener('change', function() {
+      if (this.value) {
+        donationDetails.style.display = 'block';
+        paymentButton.style.display = 'block';
+        
+        const descriptions = {
+          'food': '??? ????? ???????? ?????? ????? ???? ? ??????? ????? ???? ?????????.',
+          'clothes': '??? ???? ????? ?? ? ??? ???? ??????????? ?? ?????? ??? ? ??? ????.',
+          'education': '????? ???????? ????? ???? ??????????? ? ??? ????? ??????? ?????????? ?? ?????.',
+          'health': '????? ??????? ????? ????????? ????? ???? ? ????? ????????? ????????.',
+          'shelter': '??? ?? ?????????? ????????? ?? ????? ??? ???????? ????? ???????.',
+          'general': '????? ?? ????? ????? ??? ????? ?? ???????????? ??????? ??? ????? ?????.'
+        };
+        
+        donationDescription.textContent = descriptions[this.value];
+        donationDetails.style.animation = 'none';
+        setTimeout(() => {
+          donationDetails.style.animation = 'fadeInUp 0.5s ease-out';
+        }, 10);
+      } else {
+        donationDetails.style.display = 'none';
+        paymentButton.style.display = 'none';
+      }
+    });
+
+    function openPaymentApp(type) {
+      const deepLink = 'snapp://pay';
+      const fallbackUrl = 'https://snapp.ir/pay';
+      window.open(deepLink, '_blank', 'noopener,noreferrer');
+      setTimeout(() => {
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      }, 1000);
+    }
+  </script>
+ </body>
+</html>
